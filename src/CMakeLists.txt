@@ -6,10 +6,14 @@ add_subdirectory(modules)
 add_library(includesLib STATIC)
 add_subdirectory(include)
 
+target_link_libraries(modulesLib
+    PUBLIC
+        includesLib
+)
+
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
         modulesLib
-        includesLib
 )
 
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake_modules")
