@@ -6,7 +6,7 @@
 #include "MySprite.h"
 
 SFMLGraphicEngine::SFMLGraphicEngine() {
-    window = new sf::RenderWindow(sf::VideoMode(1280, 720), "Aurora Game");
+    window = new sf::RenderWindow(sf::VideoMode({1280u, 720u}), "Aurora Game");
 }
 
 SFMLGraphicEngine::~SFMLGraphicEngine() {
@@ -22,24 +22,24 @@ static Key fromSFMLKey(sf::Keyboard::Key sfKey) {
 
     switch (sfKey)
     {
-        case sf::Keyboard::Escape:
+        case sf::Keyboard::Key::Escape:
             key = Key::Escape;
             break;
-        case sf::Keyboard::W:
+        case sf::Keyboard::Key::W:
             key = Key::W;
             break;
-        case sf::Keyboard::A:
+        case sf::Keyboard::Key::A:
             key = Key::A;
             break;
-        case sf::Keyboard::S:
+        case sf::Keyboard::Key::S:
             key = Key::S;
             break;
-        case sf::Keyboard::D:
+        case sf::Keyboard::Key::D:
             key = Key::D;
             break;
         
 
-        case sf::Keyboard::Space:
+        case sf::Keyboard::Key::Space:
             key = Key::Space;
             break;
 
@@ -55,38 +55,39 @@ bool SFMLGraphicEngine::isOpen() {
 }
 
 bool SFMLGraphicEngine::pollEvent(Event& event) {
-    sf::Event sfEvent;
+    const std::optional sfEvent = window->pollEvent();
 
-    if (window->pollEvent(sfEvent)) {
-        switch(sfEvent.type) {
-            case sf::Event::Closed:
-                event.type = EventType::Closed;
-                break;
-            case sf::Event::KeyPressed:
-                event.type = EventType::KeyPressed;
-                event.key = fromSFMLKey(sfEvent.key.code);
-                break;
-            case sf::Event::KeyReleased:
-                event.type = EventType::KeyReleased;
-                event.key = fromSFMLKey(sfEvent.key.code);
-                break;
-            default:
-                event.type = EventType::None;
-                event.key = Key::Unknown;
-                break;
+    if (sfEvent) {
+        if (sfEvent->is<sf::Event::Closed>()) {
+            event.type = EventType::Closed;
+            return true;
         }
-        return true;
+        else if (const auto* keyPressed = sfEvent->getIf<sf::Event::KeyPressed>()) {
+            event.type = EventType::KeyPressed;
+            event.key = fromSFMLKey(keyPressed->code);
+            return true;
+        }
+        else if (const auto* keyReleased = sfEvent->getIf<sf::Event::KeyReleased>()) {
+            event.type = EventType::KeyReleased;
+            event.key = fromSFMLKey(keyReleased->code);
+            return true;
+        }
+        else {
+            event.type = EventType::None;
+            event.key = Key::Unknown;
+            return true;
+        }
     }
     return false;
 }
 
 
 void SFMLGraphicEngine::clear() {
-    sf::Event event;
-    while (window->pollEvent(event))
-    {
-        if (event.type == sf::Event::Closed)
+    
+    while (const std::optional event = window->pollEvent()) {
+        if (event->is<sf::Event::Closed>()) {
             window->close();
+        }
     }
     window->clear(sf::Color::Black);
 }
@@ -96,12 +97,14 @@ void SFMLGraphicEngine::display() {
 }
 
 void SFMLGraphicEngine::setCamera(Camera& camera) {
-    view.setCenter(camera.getPosition().x, camera.getPosition().y);
-
-    view.setSize(
+    sf::Vector2f position = {camera.getPosition().x, camera.getPosition().y};
+    sf::Vector2f size = { 
         camera.getSize().x * camera.getZoom(),
         camera.getSize().y * camera.getZoom()
-    );
+    };
+
+    view.setCenter(position);
+    view.setSize(size);
     window->setView(view);
 }
 
