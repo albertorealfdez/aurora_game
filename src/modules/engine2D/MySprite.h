@@ -11,13 +11,14 @@ using namespace std;
 
 class MySprite {
     private:
-        sf::Sprite sprite;
-        Texture* texture;
+        std::optional<sf::Sprite> sprite;
+        Texture* texture = nullptr;
         
     public:
         MySprite();
 
         const sf::Sprite& getSFMLSprite() const;
+        bool hasSprite() const;
         void setPosition(float x, float y);
         void move(float dx, float dy);
         void setTexture(Texture* tex);
