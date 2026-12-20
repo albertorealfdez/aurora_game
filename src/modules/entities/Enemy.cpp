@@ -4,7 +4,7 @@ Enemy::Enemy() {
     position.current = {1280/3.f, 720/2.f};  // TODO: move to config?
     position.last = position.current;
     speed = 180.f;
-    mySprite = MySprite();
+    mySprite = nullptr;
     animator = new Animator();
 }
 
@@ -13,7 +13,7 @@ void Enemy::init(Engine2D* engine2D) {
 }
 
 MySprite& Enemy::getMySprite() {
-    return mySprite;
+    return *mySprite;
 }
 
 Vector2 Enemy::getCurrentPosition() {
@@ -26,8 +26,4 @@ float Enemy::getSpeed() {
 
 void Enemy::setSpeed(float speed) {
     this->speed = speed;
-}
-
-void Enemy::setState(EnemyState newState) {
-    state = newState;
 }

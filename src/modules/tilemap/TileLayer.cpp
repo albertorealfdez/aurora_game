@@ -2,8 +2,6 @@
 #include "MySprite.h"
 
 void TileLayer::render(Engine2D* engine2D, const vector<Tileset>& tilesets) {
-    MySprite sprite;
-
     for (int y=0; y<height; y++) {
         for (int x=0; x<width; x++) {
             int gid = tiles[y][x];
@@ -22,7 +20,7 @@ void TileLayer::render(Engine2D* engine2D, const vector<Tileset>& tilesets) {
                     int tileX = (localID % tileset->columns) * tileset->tileWidth;
                     int tileY = (localID / tileset->columns) * tileset->tileHeight;
 
-                    sprite.setTexture(tileset->texture);
+                    MySprite sprite(tileset->texture);
                     sprite.setTextureRect(tileX, tileY, tileset->tileWidth, tileset->tileHeight);
                     sprite.setPosition(x * tileset->tileWidth, y * tileset->tileHeight);
 

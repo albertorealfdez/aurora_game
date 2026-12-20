@@ -4,21 +4,19 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 #include "Texture.h"
-#include "SFMLTexture.h"
 #include "Rect.h"
 
 using namespace std;
 
 class MySprite {
     private:
-        std::optional<sf::Sprite> sprite;
+        sf::Sprite sprite;
         Texture* texture = nullptr;
-        
+        static const sf::Texture& extractSFMLTexture(Texture* tex);
     public:
-        MySprite();
+        MySprite(Texture* tex);
 
         const sf::Sprite& getSFMLSprite() const;
-        bool hasSprite() const;
         void setPosition(float x, float y);
         void move(float dx, float dy);
         void setTexture(Texture* tex);

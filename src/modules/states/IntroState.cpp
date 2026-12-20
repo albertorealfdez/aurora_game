@@ -6,10 +6,8 @@ IntroState::IntroState(Game* game): State(game) {}
 
 void IntroState::init(Engine2D* engine2D) {
     cameraStartPosition = {1280/2.f, 720/2.f};
-    introText.setFont(engine2D->getFont("title"));
-    introText.setText("UNFINISHED LANDS");
-    introText.setSize(25);
-    introText.setPosition(0,0);
+    introText = new MyText(engine2D->getFont("title"), "TIERRAS INCONCLUSAS", 25);
+    introText->setPosition(0,0);
 
     cout<<"Initialized IntroState"<<endl;
 }
@@ -29,5 +27,5 @@ void IntroState::update(float dt) {
 }
 
 void IntroState::render(Engine2D* engine2D, float alpha) {
-    engine2D->drawText(introText);
+    engine2D->drawText(*introText);
 }

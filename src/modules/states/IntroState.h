@@ -6,7 +6,7 @@
 class IntroState: public State {
     private:
         Vector2 cameraStartPosition;
-        MyText introText;
+        MyText* introText;
         
     public:
         IntroState(Game* game);

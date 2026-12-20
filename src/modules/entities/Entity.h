@@ -11,7 +11,7 @@ class Entity {
     protected:
         float speed;
         InterpolatedPosition position;
-        MySprite mySprite;
+        MySprite* mySprite;
         Animator* animator;
 
     public:

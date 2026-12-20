@@ -5,7 +5,7 @@ Player::Player() {
     position.current = {1280/2.f, 720/2.f};  // TODO: move to config?
     position.last = position.current;
     speed = 180.f;
-    mySprite = MySprite();
+    mySprite = nullptr;
     animator = new Animator();
 }
 
@@ -26,10 +26,11 @@ void Player::init(Engine2D* engine2D) {
     animator->addAnimation("player_walk", walkRight);
     animator->play("player_walk");
     setState(PlayerState::Idle);
+    mySprite = new MySprite(engine2D->getTexture("player_walk"));
 }
 
 MySprite& Player::getMySprite() {
-    return mySprite;
+    return *mySprite;
 }
 
 Vector2 Player::getCurrentPosition() {
@@ -99,25 +100,25 @@ void Player::update(float dt) {
         case PlayerState::WalkRight:
             animator->play("player_walk");
             dx += 1.f;
-            mySprite.setScale(1.f, 1.f);
+            mySprite->setScale(1.f, 1.f);
             break;
 
         case PlayerState::WalkLeft:
             animator->play("player_walk");
             dx -= 1.f;
-            mySprite.setScale(-1.f, 1.f);
+            mySprite->setScale(-1.f, 1.f);
             break;
 
         case PlayerState::WalkUp:
             animator->play("player_walk");
             dy -= 1.f;
-            mySprite.setScale(1.f, 1.f);
+            mySprite->setScale(1.f, 1.f);
             break;
 
         case PlayerState::WalkDown:
             animator->play("player_walk");
             dy += 1.f;
-            mySprite.setScale(1.f, 1.f);
+            mySprite->setScale(1.f, 1.f);
             break;
         default:
             break;
@@ -136,8 +137,8 @@ void Player::update(float dt) {
 void Player::render(Engine2D* engine2D, float alpha) {
     Vector2 interpolated = position.interpolate(alpha);
      
-    mySprite.setPosition(interpolated.x, interpolated.y);
-    animator->applyFrame(mySprite);
+    mySprite->setPosition(interpolated.x, interpolated.y);
+    animator->applyFrame(*mySprite);
 
     engine2D->drawSprite(getMySprite());
 }
