@@ -18,10 +18,10 @@ void Player::init(Engine2D* engine2D) {
 
     Animation walkRight;
     walkRight.textureName = "player_walk";
-    walkRight.frames = {0, 1, 2, 3},
-    walkRight.columns = 4;
-    walkRight.frameWidth = 64;
-    walkRight.frameHeight = 64;  
+    walkRight.frames = {24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35};
+    walkRight.columns = 12;
+    walkRight.frameWidth = 232;
+    walkRight.frameHeight = 246;
 
     animator->addAnimation("player_walk", walkRight);
     animator->play("player_walk");
