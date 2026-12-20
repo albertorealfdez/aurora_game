@@ -3,6 +3,9 @@
 #include "SFMLTexture.h"
 
 const sf::Texture& MySprite::extractSFMLTexture(Texture* tex) {
+    if (!tex) {
+        throw std::invalid_argument("MySprite recibió una Texture* nullptr");
+    }
     SFMLTexture* sfTexture = dynamic_cast<SFMLTexture*>(tex);
     if (!sfTexture) {
         throw std::invalid_argument("MySprite requiere una SFMLTexture válida");

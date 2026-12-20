@@ -45,7 +45,7 @@ void TileMap::processTilesets(XMLElement* mapNode) {
         tilesetNode->QueryIntAttribute("tileheight", &tileset.tileHeight);
 
         XMLElement* imgNode = tilesetNode->FirstChildElement("image");
-        tileset.path = imgNode->Attribute("source");
+        tileset.path = "assets/maps/" + string(imgNode->Attribute("source"));
         tileset.texture = new SFMLTexture();
         tileset.texture->loadFromFile(tileset.path);
         int imgWidht, imgHeight;

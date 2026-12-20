@@ -8,8 +8,8 @@ PlayState::PlayState(Game* game): State(game) {
 }
 
 void PlayState::init(Engine2D* engine2D) {
-    player->init(engine2D);
     engine2D->loadTexture("player_walk", "assets/sprites/player_walk.png");
+    player->init(engine2D);
     sceneManager->changeScene(new Level1Scene(player));
     sceneManager->processPending();
 }

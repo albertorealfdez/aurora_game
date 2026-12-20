@@ -26,7 +26,12 @@ void Player::init(Engine2D* engine2D) {
     animator->addAnimation("player_walk", walkRight);
     animator->play("player_walk");
     setState(PlayerState::Idle);
-    mySprite = new MySprite(engine2D->getTexture("player_walk"));
+
+    Texture* walkTex = engine2D->getTexture("player_walk");
+    if (!walkTex) {
+        throw std::runtime_error("ERROR: textura 'player_walk' no encontrada en Player::init");
+    }
+    mySprite = new MySprite(walkTex);
 }
 
 MySprite& Player::getMySprite() {
