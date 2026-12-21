@@ -24,6 +24,15 @@ Player::Player() {
     animator = new Animator();
 }
 
+Player::Player(Vector2 initialPostion) {
+    position.current = initialPostion;
+    position.last = position.current;
+    speed = 180.f;
+    mySprite = nullptr;
+    animator = new Animator();
+}
+
+
 void Player::init(Engine2D* engine2D) {
     animator->setTextureGetter(
         [engine2D](const std::string& id) {

@@ -50,24 +50,27 @@ enum class PlayerState {
 };
 
 class Player: public Entity {
+    private:
+        float speed;
+        PlayerState state;
+
     public:
         Player();
+        Player(Vector2 initialPostion);
         
         void init(Engine2D* engine2D) override;
         MySprite& getMySprite() override;
         Vector2 getCurrentPosition() override;
 
-        float getSpeed() override;
-        void setSpeed(float speed) override;
+        float getSpeed();
+        void setSpeed(float speed);
         void setState(PlayerState newState);
         Vector2 getNextPosition();
         void applyMovement();
         
-        void handleInput(InputManager& inputManager) override;
+        void handleInput(InputManager& inputManager);
         void update(float dt) override;
         void render(Engine2D* engine2D, float alpha) override;
-    private:
-        PlayerState state;
 };
 
 #endif /* PLAYER_H */
