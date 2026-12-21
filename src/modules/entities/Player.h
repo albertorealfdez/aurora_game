@@ -4,9 +4,6 @@
 #include "Entity.h"
 
 namespace PlayerConfig {
-    // Common scale
-    constexpr float TARGET_HEIGHT = 96.f;
-
     // Direction rows order
     enum class Direction {
         DOWN       = 0,
@@ -31,6 +28,9 @@ namespace PlayerConfig {
     constexpr SheetConfig WALK   = { "player_walk",   12, 232, 246, 0.08f };
     // constexpr SheetConfig IDLE   = { "player_idle",    4, 232, 246, 0.15f };
     // constexpr SheetConfig ATTACK = { "player_attack",  8, 232, 246, 0.07f };
+    
+    // Common scale
+    constexpr float TARGET_HEIGHT = 180.f;
 
     constexpr float SCALE = TARGET_HEIGHT / WALK.frameHeight;
 
