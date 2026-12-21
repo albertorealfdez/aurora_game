@@ -1,6 +1,21 @@
 #include <cmath>
 #include "Player.h"
 
+static Animation makeRowAnimation(const PlayerConfig::SheetConfig& sheet, PlayerConfig::Direction dir) {
+    Animation anim;
+    anim.textureName = sheet.texture;
+    anim.columns     = sheet.columns;
+    anim.frameWidth  = sheet.frameWidth;
+    anim.frameHeight = sheet.frameHeight;
+    anim.duration    = sheet.duration;
+
+    int start = static_cast<int>(dir) * sheet.columns;
+    for (int i = 0; i < sheet.columns; ++i) {
+        anim.frames.push_back(start + i);
+    }
+    return anim;
+}
+
 Player::Player() {
     position.current = {1280/2.f, 720/2.f};  // TODO: move to config?
     position.last = position.current;
@@ -16,22 +31,20 @@ void Player::init(Engine2D* engine2D) {
         }
     );
 
-    Animation walkRight;
-    walkRight.textureName = "player_walk";
-    walkRight.frames = {24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35};
-    walkRight.columns = 12;
-    walkRight.frameWidth = 232;
-    walkRight.frameHeight = 246;
-
-    animator->addAnimation("player_walk", walkRight);
-    animator->play("player_walk");
-    setState(PlayerState::Idle);
-
     Texture* walkTex = engine2D->getTexture("player_walk");
     if (!walkTex) {
         throw std::runtime_error("ERROR: textura 'player_walk' no encontrada en Player::init");
     }
     mySprite = new MySprite(walkTex);
+    mySprite->setScale(PlayerConfig::SCALE, PlayerConfig::SCALE);
+
+    animator->addAnimation(PlayerConfig::ANIM_WALK_DOWN,  makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::DOWN));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_RIGHT, makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::RIGHT));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_UP,    makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::UP));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_LEFT,  makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::LEFT));
+
+    animator->play(PlayerConfig::ANIM_WALK_DOWN);
+    setState(PlayerState::Idle);
 }
 
 MySprite& Player::getMySprite() {
@@ -77,7 +90,6 @@ void Player::handleInput(InputManager& inputManager) {
     if (inputManager.isKeyReleased(Key::W) || inputManager.isKeyReleased(Key::S)) {
         setState(PlayerState::Idle);
     }
-
 }
 
 Vector2 Player::getNextPosition() {
@@ -103,27 +115,23 @@ void Player::update(float dt) {
             break;
         
         case PlayerState::WalkRight:
-            animator->play("player_walk");
+            animator->play(PlayerConfig::ANIM_WALK_RIGHT);
             dx += 1.f;
-            mySprite->setScale(1.f, 1.f);
             break;
 
         case PlayerState::WalkLeft:
-            animator->play("player_walk");
+            animator->play(PlayerConfig::ANIM_WALK_LEFT);
             dx -= 1.f;
-            mySprite->setScale(-1.f, 1.f);
             break;
 
         case PlayerState::WalkUp:
-            animator->play("player_walk");
+            animator->play(PlayerConfig::ANIM_WALK_UP);
             dy -= 1.f;
-            mySprite->setScale(1.f, 1.f);
             break;
 
         case PlayerState::WalkDown:
-            animator->play("player_walk");
+            animator->play(PlayerConfig::ANIM_WALK_DOWN);
             dy += 1.f;
-            mySprite->setScale(1.f, 1.f);
             break;
         default:
             break;

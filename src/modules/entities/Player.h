@@ -3,6 +3,44 @@
 
 #include "Entity.h"
 
+namespace PlayerConfig {
+    // Common scale
+    constexpr float TARGET_HEIGHT = 96.f;
+
+    // Direction rows order
+    enum class Direction {
+        DOWN       = 0,
+        DOWN_RIGHT = 1,
+        RIGHT      = 2,
+        UP_RIGHT   = 3,
+        UP         = 4,
+        UP_LEFT    = 5,
+        LEFT       = 6,
+        DOWN_LEFT  = 7
+    };
+
+    struct SheetConfig {
+        const char* texture;
+        int columns;
+        int frameWidth;
+        int frameHeight;
+        float duration;
+    };
+
+    // Spritesheet configs
+    constexpr SheetConfig WALK   = { "player_walk",   12, 232, 246, 0.08f };
+    // constexpr SheetConfig IDLE   = { "player_idle",    4, 232, 246, 0.15f };
+    // constexpr SheetConfig ATTACK = { "player_attack",  8, 232, 246, 0.07f };
+
+    constexpr float SCALE = TARGET_HEIGHT / WALK.frameHeight;
+
+    // Animation names
+    constexpr const char* ANIM_WALK_DOWN  = "walk_down";
+    constexpr const char* ANIM_WALK_RIGHT = "walk_right";
+    constexpr const char* ANIM_WALK_UP    = "walk_up";
+    constexpr const char* ANIM_WALK_LEFT  = "walk_left";
+}
+
 enum class PlayerState {
     Idle,
     WalkRight,
@@ -30,8 +68,8 @@ class Player: public Entity {
         void render(Engine2D* engine2D, float alpha) override;
     private:
         PlayerState state;
-        int dx;
-        int dy;
+        float dx;
+        float dy;
 };
 
 #endif /* PLAYER_H */
