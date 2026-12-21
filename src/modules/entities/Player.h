@@ -68,8 +68,6 @@ class Player: public Entity {
         void render(Engine2D* engine2D, float alpha) override;
     private:
         PlayerState state;
-        float dx;
-        float dy;
 };
 
 #endif /* PLAYER_H */

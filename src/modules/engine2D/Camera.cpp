@@ -28,10 +28,6 @@ void Camera::setSmooth(float smooth) {
     smoothFactor = smooth;
 }
 
-void Camera::move(float dx, float dy) {
-
-}
-
 void Camera::update(float dt, Vector2 target) {
     Vector2 currentPosition = getPosition();
     Vector2 newPosition;

@@ -18,7 +18,6 @@ class Camera {
         float getZoom();
         void setSmooth(float smooth);
         
-        void move(float dx, float dy);
         void update(float dt, Vector2 target);
 };
 

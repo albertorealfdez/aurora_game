@@ -47,7 +47,7 @@ void Animator::update(float dt) {
             timer -= currentAnimation->duration;
             currentFrame++;
 
-            if (currentFrame >= currentAnimation->frames.size()) {
+            if (currentFrame >= int(currentAnimation->frames.size())) {
                 if (currentAnimation->loop) {
                     currentFrame = 0;
                 } else {

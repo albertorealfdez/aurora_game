@@ -10,6 +10,9 @@
 class Entity {
     protected:
         float speed;
+        float dx;
+        float dy;
+
         InterpolatedPosition position;
         MySprite* mySprite;
         Animator* animator;
