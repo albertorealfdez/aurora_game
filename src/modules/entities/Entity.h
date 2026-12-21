@@ -9,9 +9,6 @@
 
 class Entity {
     protected:
-        float dx;
-        float dy;
-
         InterpolatedPosition position;
         MySprite* mySprite;
         Animator* animator;

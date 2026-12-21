@@ -1,7 +1,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-#include "Entity.h"
+#include "Unit.h"
 
 namespace PlayerConfig {
     // Direction rows order
@@ -41,32 +41,11 @@ namespace PlayerConfig {
     constexpr const char* ANIM_WALK_LEFT  = "walk_left";
 }
 
-enum class PlayerState {
-    Idle,
-    WalkRight,
-    WalkDown,
-    WalkLeft,
-    WalkUp
-};
-
-class Player: public Entity {
-    private:
-        float speed;
-        PlayerState state;
-
+class Player: public Unit {
     public:
-        Player();
         Player(Vector2 initialPostion);
         
         void init(Engine2D* engine2D) override;
-        MySprite& getMySprite() override;
-        Vector2 getCurrentPosition() override;
-
-        float getSpeed();
-        void setSpeed(float speed);
-        void setState(PlayerState newState);
-        Vector2 getNextPosition();
-        void applyMovement();
         
         void handleInput(InputManager& inputManager);
         void update(float dt) override;

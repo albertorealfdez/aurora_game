@@ -3,7 +3,7 @@
 #include "Level1Scene.h"
 
 PlayState::PlayState(Game* game): State(game) {
-    player = new Player();
+    player = new Player({2160, 960});
     sceneManager = new SceneManager();
 }
 

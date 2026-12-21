@@ -16,22 +16,9 @@ static Animation makeRowAnimation(const PlayerConfig::SheetConfig& sheet, Player
     return anim;
 }
 
-Player::Player() {
-    position.current = {1280/2.f, 720/2.f};  // TODO: move to config?
-    position.last = position.current;
+Player::Player(Vector2 initialPosition) : Unit(initialPosition) {
     speed = 180.f;
-    mySprite = nullptr;
-    animator = new Animator();
 }
-
-Player::Player(Vector2 initialPostion) {
-    position.current = initialPostion;
-    position.last = position.current;
-    speed = 180.f;
-    mySprite = nullptr;
-    animator = new Animator();
-}
-
 
 void Player::init(Engine2D* engine2D) {
     animator->setTextureGetter(
@@ -53,65 +40,32 @@ void Player::init(Engine2D* engine2D) {
     animator->addAnimation(PlayerConfig::ANIM_WALK_LEFT,  makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::LEFT));
 
     animator->play(PlayerConfig::ANIM_WALK_DOWN);
-    setState(PlayerState::Idle);
-}
-
-MySprite& Player::getMySprite() {
-    return *mySprite;
-}
-
-Vector2 Player::getCurrentPosition() {
-    return position.current;
-}
-
-float Player::getSpeed() {
-    return speed;
-}
-
-void Player::setSpeed(float speed) {
-    this->speed = speed;
-}
-
-void Player::setState(PlayerState newState) {
-    state = newState;
+    setState(UnitState::Idle);
 }
 
 // TODO: change to set real diagonal movement
 void Player::handleInput(InputManager& inputManager) {
     // Pressed key states
     if (inputManager.isKeyPressed(Key::D)) {
-        setState(PlayerState::WalkRight);
+        setState(UnitState::WalkRight);
     }
     if (inputManager.isKeyPressed(Key::A)) {
-        setState(PlayerState::WalkLeft);
+        setState(UnitState::WalkLeft);
     }
     if (inputManager.isKeyPressed(Key::W)) {
-        setState(PlayerState::WalkUp);
+        setState(UnitState::WalkUp);
     }
     if (inputManager.isKeyPressed(Key::S)) {
-        setState(PlayerState::WalkDown);
+        setState(UnitState::WalkDown);
     }
 
     // Released key states
     if (inputManager.isKeyReleased(Key::D) || inputManager.isKeyReleased(Key::A)) {
-        setState(PlayerState::Idle);
+        setState(UnitState::Idle);
     }
     if (inputManager.isKeyReleased(Key::W) || inputManager.isKeyReleased(Key::S)) {
-        setState(PlayerState::Idle);
+        setState(UnitState::Idle);
     }
-}
-
-Vector2 Player::getNextPosition() {
-    return {
-        position.current.x + dx,
-        position.current.y + dy
-    };
-}
-
-void Player::applyMovement() {
-    position.last =  position.current;
-    position.current.x += dx;
-    position.current.y += dy;
 }
 
 void Player::update(float dt) {
@@ -119,26 +73,26 @@ void Player::update(float dt) {
     dy = 0.f;
 
     switch (state) {
-        case PlayerState::Idle:
+        case UnitState::Idle:
             animator->pause();
             break;
         
-        case PlayerState::WalkRight:
+        case UnitState::WalkRight:
             animator->play(PlayerConfig::ANIM_WALK_RIGHT);
             dx += 1.f;
             break;
 
-        case PlayerState::WalkLeft:
+        case UnitState::WalkLeft:
             animator->play(PlayerConfig::ANIM_WALK_LEFT);
             dx -= 1.f;
             break;
 
-        case PlayerState::WalkUp:
+        case UnitState::WalkUp:
             animator->play(PlayerConfig::ANIM_WALK_UP);
             dy -= 1.f;
             break;
 
-        case PlayerState::WalkDown:
+        case UnitState::WalkDown:
             animator->play(PlayerConfig::ANIM_WALK_DOWN);
             dy += 1.f;
             break;
