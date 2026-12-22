@@ -1,15 +1,44 @@
 #include "Level1Scene.h"
 
-Level1Scene::Level1Scene(Player* player) {
-    this->player = player;
+Level1Scene::Level1Scene() {
 }
 
-void Level1Scene::init() {
+void Level1Scene::init(Engine2D* engine2D) {
     tilemap.loadFromFile("assets/maps/alnior.tmx"); // TODO: move to config
+
+    const ObjectLayer* spawnLayer = tilemap.getSpawnLayer();
+    if (!spawnLayer) return;
+
+    for (const Object& spawn : spawnLayer->objects) {
+        if (spawn.type == "soldier") {
+            Soldier* soldier = new Soldier({spawn.position.x, spawn.position.y});
+            soldier->init(engine2D);
+            soldiers.push_back(soldier);
+        }
+    }
 }
 
 Vector2 Level1Scene::getCameraTarget() const {
     return player->getCurrentPosition();
+}
+
+void Level1Scene::setPlayer(Player* player) {
+    this->player = player;
+}
+
+Vector2 Level1Scene::getPlayerSpawn() const {
+    const ObjectLayer* spawnLayer = tilemap.getSpawnLayer();
+    Vector2 playerSpawn = {0.f, 0.f};
+
+    if (!spawnLayer) return playerSpawn;
+
+    for (const Object& spawn : spawnLayer->objects) {
+        if (spawn.type == "player") {
+            playerSpawn = { spawn.position.x, spawn.position.y };
+        }
+    }
+
+    return playerSpawn;
 }
 
 void Level1Scene::handleInput(InputManager& inputManager) {
@@ -22,10 +51,17 @@ void Level1Scene::update(float dt) {
     if (!tilemap.isCollision(player->getNextPosition())) {
         player->applyMovement();
     }
+
+    for (Soldier* soldier : soldiers) {
+        soldier->update(dt);
+    }
 }
 
 void Level1Scene::render(Engine2D* engine2D, float alpha) {
-    tilemap.render(engine2D, {0 , 1});
+    tilemap.render(engine2D, {0, 1, 2});
     player->render(engine2D, alpha);
-    tilemap.render(engine2D, {2, 3});
+    for (Soldier* soldier : soldiers) {
+        soldier->render(engine2D, alpha);
+    }
+    tilemap.render(engine2D, {3});
 }

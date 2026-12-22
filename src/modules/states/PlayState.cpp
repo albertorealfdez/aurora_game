@@ -2,16 +2,26 @@
 #include "Game.h"
 #include "Level1Scene.h"
 
-PlayState::PlayState(Game* game): State(game) {
-    player = new Player({2160, 960});
+PlayState::PlayState(Game* game) : State(game) {
     sceneManager = new SceneManager();
+}
+
+PlayState::~PlayState() {
+    delete player;
 }
 
 void PlayState::init(Engine2D* engine2D) {
     engine2D->loadTexture("player_walk", "assets/sprites/player_walk.png");
-    player->init(engine2D);
-    sceneManager->changeScene(new Level1Scene(player));
+    engine2D->loadTexture("soldier_walk", "assets/sprites/soldier_walk.png");
+
+    sceneManager->changeScene(new Level1Scene());
     sceneManager->processPending();
+    sceneManager->getCurrentScene()->init(engine2D);
+
+    Vector2 playerPosition = sceneManager->getCurrentScene()->getPlayerSpawn();
+    player = new Player(playerPosition);
+    player->init(engine2D);
+    sceneManager->getCurrentScene()->setPlayer(player);
 }
 
 Vector2 PlayState::getCameraTarget() const {

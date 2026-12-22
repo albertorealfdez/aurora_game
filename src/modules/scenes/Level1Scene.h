@@ -3,18 +3,23 @@
 
 #include "Scene.h"
 #include "Player.h"
+#include "Soldier.h"
 #include "TileMap.h"
+#include "ObjectLayer.h"
 
 class Level1Scene: public Scene{
     private:
         Player* player;
         TileMap tilemap;
+        std::vector<Soldier*> soldiers;
         
     public:
-        Level1Scene(Player* player);
+        Level1Scene();
         
-        void init() override;
+        void init(Engine2D* engine2D) override;
         Vector2 getCameraTarget() const override;
+        void setPlayer(Player* player) override;
+        Vector2 getPlayerSpawn() const override;
         
         void handleInput(InputManager& inputManager) override;
         void update(float dt) override;

@@ -12,9 +12,9 @@ void Soldier::init(Engine2D* engine2D) {
         }
     );
 
-    Texture* walkTex = engine2D->getTexture("player_walk");
+    Texture* walkTex = engine2D->getTexture("soldier_walk");
     if (!walkTex) {
-        throw std::runtime_error("ERROR: textura 'player_walk' no encontrada en Soldier::init");
+        throw std::runtime_error("ERROR: textura 'soldier_walk' no encontrada en Soldier::init");
     }
     mySprite = new MySprite(walkTex);
     mySprite->setScale(SoldierConfig::SCALE, SoldierConfig::SCALE);
