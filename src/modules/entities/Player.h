@@ -12,10 +12,10 @@ namespace PlayerConfig {
     constexpr float SCALE = TARGET_HEIGHT / WALK.frameHeight;
 
     // Animation names
-    constexpr const char* ANIM_WALK_DOWN  = "walk_down";
-    constexpr const char* ANIM_WALK_RIGHT = "walk_right";
-    constexpr const char* ANIM_WALK_UP    = "walk_up";
-    constexpr const char* ANIM_WALK_LEFT  = "walk_left";
+    constexpr const char* ANIM_WALK_DOWN  = "player_walk_down";
+    constexpr const char* ANIM_WALK_RIGHT = "player_walk_right";
+    constexpr const char* ANIM_WALK_UP    = "player_walkup";
+    constexpr const char* ANIM_WALK_LEFT  = "player_walkleft";
 }
 
 class Player: public Unit {
@@ -23,7 +23,6 @@ class Player: public Unit {
         Player(Vector2 initialPostion);
         
         void init(Engine2D* engine2D) override;
-        
         void handleInput(InputManager& inputManager);
         void update(float dt) override;
         void render(Engine2D* engine2D, float alpha) override;
