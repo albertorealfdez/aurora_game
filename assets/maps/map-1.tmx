@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="15" tilewidth="48" tileheight="48" infinite="0" nextlayerid="5" nextobjectid="1">
+<map version="1.8" tiledversion="1.8.2" orientation="orthogonal" renderorder="right-down" width="30" height="15" tilewidth="48" tileheight="48" infinite="0" nextlayerid="7" nextobjectid="6">
  <tileset firstgid="1" name="deco" tilewidth="48" tileheight="48" tilecount="100" columns="10">
-  <image source="../tilesets/deco.png" width="480" height="480"/>
+  <image source="assets/tilesets/deco.png" width="480" height="480"/>
  </tileset>
  <tileset firstgid="101" name="ground" tilewidth="48" tileheight="48" tilecount="18" columns="6">
-  <image source="../tilesets/ground.png" width="288" height="144"/>
+  <image source="assets/tilesets/ground.png" width="288" height="144"/>
  </tileset>
  <tileset firstgid="119" name="roofs" tilewidth="48" tileheight="48" tilecount="8" columns="4">
-  <image source="../tilesets/roofs.png" width="192" height="96"/>
+  <image source="assets/tilesets/roofs.png" width="192" height="96"/>
  </tileset>
  <tileset firstgid="127" name="walls" tilewidth="48" tileheight="48" tilecount="16" columns="8">
-  <image source="../tilesets/walls.png" width="384" height="96"/>
+  <image source="assets/tilesets/walls.png" width="384" height="96"/>
  </tileset>
  <layer id="1" name="Ground" width="30" height="15">
   <data>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
@@ -45,9 +45,9 @@
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
@@ -75,9 +75,9 @@
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
@@ -105,13 +105,14 @@
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
+   <tile/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
@@ -134,15 +135,14 @@
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
-   <tile gid="102"/>
-   <tile gid="102"/>
+   <tile/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
@@ -165,14 +165,14 @@
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="102"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
+   <tile/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
@@ -195,13 +195,8 @@
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
@@ -224,14 +219,13 @@
    <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
+   <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
@@ -254,14 +248,19 @@
    <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
@@ -284,6 +283,7 @@
    <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
@@ -409,31 +409,31 @@
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
    <tile gid="106"/>
    <tile gid="106"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
-   <tile gid="105"/>
    <tile gid="102"/>
    <tile gid="102"/>
    <tile gid="102"/>
@@ -915,6 +915,460 @@
    <tile/>
    <tile/>
    <tile/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+   <tile gid="106"/>
+  </data>
+ </layer>
+ <layer id="5" name="Detail" width="30" height="15">
+  <data>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="61"/>
+   <tile/>
+   <tile gid="83"/>
+   <tile/>
+   <tile gid="61"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="82"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="82"/>
+   <tile gid="62"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="71"/>
+   <tile/>
+   <tile gid="93"/>
+   <tile/>
+   <tile gid="71"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="72"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="62"/>
+   <tile gid="82"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="82"/>
+   <tile gid="62"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="62"/>
+   <tile gid="82"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="82"/>
+   <tile gid="62"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="72"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="72"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="72"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="72"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
    <tile/>
    <tile/>
    <tile/>
@@ -1051,23 +1505,6 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="61"/>
-   <tile/>
-   <tile gid="83"/>
-   <tile/>
-   <tile gid="61"/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile gid="82"/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile gid="62"/>
-   <tile gid="82"/>
-   <tile gid="62"/>
    <tile/>
    <tile/>
    <tile/>
@@ -1081,11 +1518,6 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="71"/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile gid="71"/>
    <tile/>
    <tile/>
    <tile/>
@@ -1095,9 +1527,31 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="72"/>
    <tile/>
-   <tile gid="72"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
    <tile/>
    <tile/>
    <tile/>
@@ -1260,37 +1714,34 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="62"/>
-   <tile gid="82"/>
    <tile/>
    <tile/>
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="82"/>
-   <tile gid="62"/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile gid="62"/>
-   <tile gid="82"/>
    <tile/>
    <tile/>
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="82"/>
-   <tile gid="62"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile gid="24"/>
+   <tile/>
+   <tile gid="24"/>
+   <tile/>
    <tile gid="24"/>
    <tile/>
-   <tile gid="24"/>
-   <tile/>
-   <tile gid="24"/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile gid="72"/>
    <tile/>
    <tile/>
    <tile/>
@@ -1298,12 +1749,6 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="72"/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile/>
-   <tile gid="72"/>
    <tile/>
    <tile/>
    <tile/>
@@ -1311,7 +1756,16 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="72"/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
+   <tile/>
    <tile/>
    <tile/>
    <tile/>
@@ -1374,4 +1828,9 @@
    <tile/>
   </data>
  </layer>
+ <objectgroup id="6" name="Spawns">
+  <object id="3" name="Player" type="player" x="103" y="102" width="41" height="44"/>
+  <object id="4" name="Soldier1" type="soldier" x="536" y="344" width="45" height="46"/>
+  <object id="5" name="Soldier2" type="soldier" x="298" y="487" width="33" height="46"/>
+ </objectgroup>
 </map>

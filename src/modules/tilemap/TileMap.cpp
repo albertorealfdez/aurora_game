@@ -3,6 +3,8 @@
 #include "TileMap.h"
 #include "SFMLTexture.h"
 
+using namespace std;
+
 bool TileMap::loadFromFile(const string& path) {
     bool loadSuccess = true;
     XMLDocument doc;
@@ -19,6 +21,7 @@ bool TileMap::loadFromFile(const string& path) {
 
             processTilesets(mapNode);
             processLayers(mapNode);
+            processSpawns(mapNode);
         } else {
             loadSuccess = false;
         }
@@ -92,6 +95,47 @@ void TileMap::processLayers(XMLElement* mapNode) {
         layers.push_back(layer);
         index++;
     }
+}
+
+void TileMap::processSpawns(XMLElement* mapNode) {
+    for (
+        XMLElement* layerNode = mapNode->FirstChildElement("objectgroup");
+        layerNode;
+        layerNode = layerNode->NextSiblingElement("objectgroup")
+    ) {
+        ObjectLayer layer;
+        const char* layerName = layerNode->Attribute("name");
+        layer.name = layerName ? string(layerName) : "";
+
+        for (
+            XMLElement* objectNode = layerNode->FirstChildElement("object");
+            objectNode;
+            objectNode = objectNode->NextSiblingElement("object")
+        ) {
+            Object object;
+            const char* objName = objectNode->Attribute("name");
+            const char* objType = objectNode->Attribute("type");
+            object.name = objName ? string(objName) : "";
+            object.type = objType ? string(objType) : "";
+
+            Vector2 objectPos;
+            objectNode->QueryFloatAttribute("x", &objectPos.x);
+            objectNode->QueryFloatAttribute("y", &objectPos.y);
+            object.position = objectPos;
+
+            layer.objects.push_back(object);
+        }
+        spawnLayers.push_back(layer);
+    }
+}
+
+const ObjectLayer* TileMap::getSpawnLayer() const {
+    for (const ObjectLayer& layer : spawnLayers) {
+        if (layer.name == "spawns") {
+            return &layer;
+        }
+    }
+    return nullptr;
 }
 
 bool TileMap::isCollision(Vector2 position) {

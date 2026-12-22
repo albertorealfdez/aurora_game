@@ -1,18 +1,19 @@
-#include <string>
-#include <vector>
+#ifndef TILELAYER_H
+#define TILELAYER_H
+
 #include "Tileset.h"
 #include "Engine2D.h"
 
-using namespace std;
-
 class TileLayer {
     public:
-        string name;
+        std::string name;
         bool visible;
         int width;
         int height;
         int zIndex;
-        vector<vector<int>> tiles;
+        std::vector<vector<int>> tiles;
 
-        void render(Engine2D* engine2D, const vector<Tileset>& tilesets);
+        void render(Engine2D* engine2D, const std::vector<Tileset>& tilesets);
 };
+
+#endif /* TILELAYER_H */
