@@ -16,22 +16,11 @@ namespace PlayerConfig {
         DOWN_LEFT  = 7
     };
 
-    struct SheetConfig {
-        const char* texture;
-        int columns;
-        int frameWidth;
-        int frameHeight;
-        float duration;
-    };
-
     // Spritesheet configs
     constexpr SheetConfig WALK   = { "player_walk",   12, 232, 246, 0.08f };
-    // constexpr SheetConfig IDLE   = { "player_idle",    4, 232, 246, 0.15f };
-    // constexpr SheetConfig ATTACK = { "player_attack",  8, 232, 246, 0.07f };
     
     // Common scale
     constexpr float TARGET_HEIGHT = 180.f;
-
     constexpr float SCALE = TARGET_HEIGHT / WALK.frameHeight;
 
     // Animation names

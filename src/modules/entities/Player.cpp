@@ -1,21 +1,6 @@
 #include <cmath>
 #include "Player.h"
 
-static Animation makeRowAnimation(const PlayerConfig::SheetConfig& sheet, PlayerConfig::Direction dir) {
-    Animation anim;
-    anim.textureName = sheet.texture;
-    anim.columns     = sheet.columns;
-    anim.frameWidth  = sheet.frameWidth;
-    anim.frameHeight = sheet.frameHeight;
-    anim.duration    = sheet.duration;
-
-    int start = static_cast<int>(dir) * sheet.columns;
-    for (int i = 0; i < sheet.columns; ++i) {
-        anim.frames.push_back(start + i);
-    }
-    return anim;
-}
-
 Player::Player(Vector2 initialPosition) : Unit(initialPosition) {
     speed = 180.f;
 }
@@ -34,10 +19,10 @@ void Player::init(Engine2D* engine2D) {
     mySprite = new MySprite(walkTex);
     mySprite->setScale(PlayerConfig::SCALE, PlayerConfig::SCALE);
 
-    animator->addAnimation(PlayerConfig::ANIM_WALK_DOWN,  makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::DOWN));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_RIGHT, makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::RIGHT));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_UP,    makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::UP));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_LEFT,  makeRowAnimation(PlayerConfig::WALK, PlayerConfig::Direction::LEFT));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_DOWN,  makeRowAnimation(PlayerConfig::WALK, static_cast<int>(PlayerConfig::Direction::DOWN)));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_RIGHT, makeRowAnimation(PlayerConfig::WALK, static_cast<int>(PlayerConfig::Direction::RIGHT)));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_UP,    makeRowAnimation(PlayerConfig::WALK, static_cast<int>(PlayerConfig::Direction::UP)));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_LEFT,  makeRowAnimation(PlayerConfig::WALK, static_cast<int>(PlayerConfig::Direction::LEFT)));
 
     animator->play(PlayerConfig::ANIM_WALK_DOWN);
     setState(UnitState::Idle);
