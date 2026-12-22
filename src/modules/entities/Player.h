@@ -4,20 +4,8 @@
 #include "Unit.h"
 
 namespace PlayerConfig {
-    // Direction rows order
-    enum class Direction {
-        DOWN       = 0,
-        DOWN_RIGHT = 1,
-        RIGHT      = 2,
-        UP_RIGHT   = 3,
-        UP         = 4,
-        UP_LEFT    = 5,
-        LEFT       = 6,
-        DOWN_LEFT  = 7
-    };
-
     // Spritesheet configs
-    constexpr SheetConfig WALK   = { "player_walk",   12, 232, 246, 0.08f };
+    constexpr Anim::SheetConfig WALK   = { "player_walk",   12, 232, 246, 0.08f };
     
     // Common scale
     constexpr float TARGET_HEIGHT = 180.f;

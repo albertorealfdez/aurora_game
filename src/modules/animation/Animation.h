@@ -4,11 +4,9 @@
 #include <string>
 #include <vector>
 
-using namespace std;
-
 struct Animation {
-    string textureName;
-    vector<int> frames;
+    std::string textureName;
+    std::vector<int> frames;
     float duration = 0.05f;
     int frameWidth = 0;
     int frameHeight = 0;
@@ -17,27 +15,41 @@ struct Animation {
     float footOffset = 4.f;
 };
 
-struct SheetConfig {
-    const char* texture;
-    int columns;
-    int frameWidth;
-    int frameHeight;
-    float duration = 0.1f;
-};
+namespace Anim {
+    struct SheetConfig {
+        const char* texture;
+        int columns;
+        int frameWidth;
+        int frameHeight;
+        float duration = 0.1f;
+    };
 
-inline Animation makeRowAnimation(const SheetConfig& sheet, int row) {
-    Animation anim;
-    anim.textureName = sheet.texture;
-    anim.columns     = sheet.columns;
-    anim.frameWidth  = sheet.frameWidth;
-    anim.frameHeight = sheet.frameHeight;
-    anim.duration    = sheet.duration;
+    // Direction rows order
+    enum class Direction {
+        DOWN       = 0,
+        DOWN_RIGHT = 1,
+        RIGHT      = 2,
+        UP_RIGHT   = 3,
+        UP         = 4,
+        UP_LEFT    = 5,
+        LEFT       = 6,
+        DOWN_LEFT  = 7
+    };
 
-    int start = row * sheet.columns;
-    for (int i = 0; i < sheet.columns; ++i) {
-        anim.frames.push_back(start + i);
+    inline Animation makeRowAnimation(const SheetConfig& sheet, int row) {
+        Animation anim;
+        anim.textureName = sheet.texture;
+        anim.columns     = sheet.columns;
+        anim.frameWidth  = sheet.frameWidth;
+        anim.frameHeight = sheet.frameHeight;
+        anim.duration    = sheet.duration;
+
+        int start = row * sheet.columns;
+        for (int i = 0; i < sheet.columns; ++i) {
+            anim.frames.push_back(start + i);
+        }
+        return anim;
     }
-    return anim;
 }
 
 #endif /* ANIMATION_H */

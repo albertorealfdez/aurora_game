@@ -19,10 +19,10 @@ void Player::init(Engine2D* engine2D) {
     mySprite = new MySprite(walkTex);
     mySprite->setScale(PlayerConfig::SCALE, PlayerConfig::SCALE);
 
-    animator->addAnimation(PlayerConfig::ANIM_WALK_DOWN,  makeRowAnimation(PlayerConfig::WALK, static_cast<int>(PlayerConfig::Direction::DOWN)));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_RIGHT, makeRowAnimation(PlayerConfig::WALK, static_cast<int>(PlayerConfig::Direction::RIGHT)));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_UP,    makeRowAnimation(PlayerConfig::WALK, static_cast<int>(PlayerConfig::Direction::UP)));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_LEFT,  makeRowAnimation(PlayerConfig::WALK, static_cast<int>(PlayerConfig::Direction::LEFT)));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_DOWN,  Anim::makeRowAnimation(PlayerConfig::WALK, static_cast<int>(Anim::Direction::DOWN)));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_RIGHT, Anim::makeRowAnimation(PlayerConfig::WALK, static_cast<int>(Anim::Direction::RIGHT)));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_UP,    Anim::makeRowAnimation(PlayerConfig::WALK, static_cast<int>(Anim::Direction::UP)));
+    animator->addAnimation(PlayerConfig::ANIM_WALK_LEFT,  Anim::makeRowAnimation(PlayerConfig::WALK, static_cast<int>(Anim::Direction::LEFT)));
 
     animator->play(PlayerConfig::ANIM_WALK_DOWN);
     setState(UnitState::Idle);
