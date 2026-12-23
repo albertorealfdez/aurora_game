@@ -9,7 +9,7 @@ namespace SoldierConfig {
     constexpr Anim::SheetConfig WALK   = { "soldier_walk",   12, 261, 206, 0.08f };
     
     // Common scale
-    constexpr float TARGET_HEIGHT = 180.f;
+    constexpr float TARGET_HEIGHT = 170.f;
     constexpr float SCALE = TARGET_HEIGHT / WALK.frameHeight;
 }
 

@@ -12,7 +12,7 @@ enum class NPCRole {
 
 namespace NPCConfig {
     // Spritesheet configs
-        inline Anim::SheetConfig getWorkSheet(NPCRole role) {
+    inline Anim::SheetConfig getWorkSheet(NPCRole role) {
         switch (role) {
             case NPCRole::Blacksmith:
                 return { "blacksmith_work", 12, 210, 237, 0.08f };
@@ -25,7 +25,7 @@ namespace NPCConfig {
     }
 
     // Common scale
-    constexpr float TARGET_HEIGHT = 180.f;
+    constexpr float TARGET_HEIGHT = 160.f;
 }
 
 class NPC : public Unit {
