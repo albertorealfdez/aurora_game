@@ -4,6 +4,7 @@
 #include "Scene.h"
 #include "Player.h"
 #include "Soldier.h"
+#include "NPC.h"
 #include "TileMap.h"
 #include "ObjectLayer.h"
 
@@ -12,7 +13,7 @@ class Level1Scene: public Scene{
         Player* player;
         TileMap tilemap;
         std::vector<Soldier*> soldiers;
-        //std::vector<NPC*> npcs;
+        std::vector<NPC*> npcs;
         
     public:
         Level1Scene();

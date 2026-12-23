@@ -14,11 +14,11 @@ void Level1Scene::init(Engine2D* engine2D) {
             Soldier* soldier = new Soldier({spawn.position.x, spawn.position.y});
             soldier->init(engine2D);
             soldiers.push_back(soldier);
-        } /*else if (spawn.type == "npc") {
-            NPC* npc = new NPC(spawn.position, spawn.name, NPCRole::Worker);
+        } else if (spawn.type == "worker") {
+            NPC* npc = new NPC(spawn.position, spawn.name, NPCRole::Blacksmith);
             npc->init(engine2D);
             npcs.push_back(npc);
-        }*/
+        }
     }
 }
 
@@ -59,13 +59,21 @@ void Level1Scene::update(float dt) {
     for (Soldier* soldier : soldiers) {
         soldier->update(dt);
     }
+
+    for (NPC* npc : npcs) {
+        npc->update(dt);
+    }
 }
 
 void Level1Scene::render(Engine2D* engine2D, float alpha) {
     tilemap.render(engine2D, {0, 1, 2});
     player->render(engine2D, alpha);
-    for (Soldier* soldier : soldiers) {
+    for (Soldier* soldier: soldiers) {
         soldier->render(engine2D, alpha);
+    }
+
+    for (NPC* npc: npcs) {
+        npc->render(engine2D, alpha);
     }
     tilemap.render(engine2D, {3});
 }

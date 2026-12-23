@@ -28,6 +28,7 @@ void PlayState::initTextures(Engine2D* engine2D) {
     engine2D->loadTexture("player_walk", "assets/sprites/player_walk.png");
     engine2D->loadTexture("soldier_idle", "assets/sprites/soldier_idle.png");
     engine2D->loadTexture("soldier_walk", "assets/sprites/soldier_walk.png");
+    engine2D->loadTexture("blacksmith_work", "assets/sprites/blacksmith_work.png");
 }
 
 Vector2 PlayState::getCameraTarget() const {

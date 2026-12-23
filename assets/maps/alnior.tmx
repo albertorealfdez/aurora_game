@@ -4569,7 +4569,7 @@
    <tile/>
    <tile gid="2443"/>
    <tile/>
-   <tile gid="244"/>
+   <tile/>
    <tile/>
    <tile/>
    <tile/>
@@ -4651,7 +4651,7 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile/>
+   <tile gid="244"/>
    <tile/>
    <tile gid="2443"/>
    <tile gid="382"/>
@@ -12502,7 +12502,7 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile gid="228"/>
+   <tile/>
    <tile/>
    <tile/>
    <tile/>
@@ -12584,7 +12584,7 @@
    <tile/>
    <tile/>
    <tile/>
-   <tile/>
+   <tile gid="228"/>
    <tile/>
    <tile/>
    <tile gid="366"/>
