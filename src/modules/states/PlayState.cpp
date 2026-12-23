@@ -11,8 +11,7 @@ PlayState::~PlayState() {
 }
 
 void PlayState::init(Engine2D* engine2D) {
-    engine2D->loadTexture("player_walk", "assets/sprites/player_walk.png");
-    engine2D->loadTexture("soldier_walk", "assets/sprites/soldier_walk.png");
+    initTextures(engine2D);
 
     sceneManager->changeScene(new Level1Scene());
     sceneManager->processPending();
@@ -22,6 +21,13 @@ void PlayState::init(Engine2D* engine2D) {
     player = new Player(playerPosition);
     player->init(engine2D);
     sceneManager->getCurrentScene()->setPlayer(player);
+}
+
+void PlayState::initTextures(Engine2D* engine2D) {
+    engine2D->loadTexture("player_idle", "assets/sprites/player_idle.png");
+    engine2D->loadTexture("player_walk", "assets/sprites/player_walk.png");
+    engine2D->loadTexture("soldier_idle", "assets/sprites/soldier_idle.png");
+    engine2D->loadTexture("soldier_walk", "assets/sprites/soldier_walk.png");
 }
 
 Vector2 PlayState::getCameraTarget() const {

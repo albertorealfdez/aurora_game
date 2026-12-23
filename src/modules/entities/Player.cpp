@@ -12,43 +12,56 @@ void Player::init(Engine2D* engine2D) {
         }
     );
 
+    initSprite(engine2D);
+    registerAnimations("idle", PlayerConfig::IDLE);
+    registerAnimations("walk", PlayerConfig::WALK);
+
+    setState(UnitState::Idle);
+    updateAnimation();
+}
+
+void Player::initSprite(Engine2D* engine2D) {
+    Texture* idleTex = engine2D->getTexture("player_idle");
+    if (!idleTex) {
+        throw std::runtime_error("ERROR: textura 'player_idle' no encontrada en Player::init");
+    }
+
     Texture* walkTex = engine2D->getTexture("player_walk");
     if (!walkTex) {
         throw std::runtime_error("ERROR: textura 'player_walk' no encontrada en Player::init");
     }
-    mySprite = new MySprite(walkTex);
+
+    mySprite = new MySprite(idleTex);
     mySprite->setScale(PlayerConfig::SCALE, PlayerConfig::SCALE);
-
-    animator->addAnimation(PlayerConfig::ANIM_WALK_DOWN,  Anim::makeRowAnimation(PlayerConfig::WALK, static_cast<int>(Anim::Direction::DOWN)));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_RIGHT, Anim::makeRowAnimation(PlayerConfig::WALK, static_cast<int>(Anim::Direction::RIGHT)));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_UP,    Anim::makeRowAnimation(PlayerConfig::WALK, static_cast<int>(Anim::Direction::UP)));
-    animator->addAnimation(PlayerConfig::ANIM_WALK_LEFT,  Anim::makeRowAnimation(PlayerConfig::WALK, static_cast<int>(Anim::Direction::LEFT)));
-
-    animator->play(PlayerConfig::ANIM_WALK_DOWN);
-    setState(UnitState::Idle);
 }
 
 // TODO: change to set real diagonal movement
 void Player::handleInput(InputManager& inputManager) {
     // Pressed key states
     if (inputManager.isKeyPressed(Key::D)) {
-        setState(UnitState::WalkRight);
+        setState(UnitState::Walk);
+        setDirection(Anim::Direction::RIGHT);
     }
     if (inputManager.isKeyPressed(Key::A)) {
-        setState(UnitState::WalkLeft);
+        setState(UnitState::Walk);
+        setDirection(Anim::Direction::LEFT);
     }
     if (inputManager.isKeyPressed(Key::W)) {
-        setState(UnitState::WalkUp);
+        setState(UnitState::Walk);
+        setDirection(Anim::Direction::UP);
     }
     if (inputManager.isKeyPressed(Key::S)) {
-        setState(UnitState::WalkDown);
+        setState(UnitState::Walk);
+        setDirection(Anim::Direction::DOWN);
     }
 
     // Released key states
-    if (inputManager.isKeyReleased(Key::D) || inputManager.isKeyReleased(Key::A)) {
-        setState(UnitState::Idle);
-    }
-    if (inputManager.isKeyReleased(Key::W) || inputManager.isKeyReleased(Key::S)) {
+    if (
+        inputManager.isKeyReleased(Key::D) ||
+        inputManager.isKeyReleased(Key::A) ||
+        inputManager.isKeyReleased(Key::W) ||
+        inputManager.isKeyReleased(Key::S)
+    ) {
         setState(UnitState::Idle);
     }
 }
@@ -57,32 +70,14 @@ void Player::update(float dt) {
     dx = 0.f;
     dy = 0.f;
 
-    switch (state) {
-        case UnitState::Idle:
-            animator->pause();
-            break;
-        
-        case UnitState::WalkRight:
-            animator->play(PlayerConfig::ANIM_WALK_RIGHT);
-            dx += 1.f;
-            break;
-
-        case UnitState::WalkLeft:
-            animator->play(PlayerConfig::ANIM_WALK_LEFT);
-            dx -= 1.f;
-            break;
-
-        case UnitState::WalkUp:
-            animator->play(PlayerConfig::ANIM_WALK_UP);
-            dy -= 1.f;
-            break;
-
-        case UnitState::WalkDown:
-            animator->play(PlayerConfig::ANIM_WALK_DOWN);
-            dy += 1.f;
-            break;
-        default:
-            break;
+    if (state == UnitState::Walk) {
+        switch (direction) {
+            case Anim::Direction::RIGHT: dx += 1.f; break;
+            case Anim::Direction::LEFT:  dx -= 1.f; break;
+            case Anim::Direction::UP:    dy -= 1.f; break;
+            case Anim::Direction::DOWN:  dy += 1.f; break;
+            default: break;
+        }
     }
 
     float length = sqrt(dx*dx + dy*dy);
@@ -92,6 +87,7 @@ void Player::update(float dt) {
         dy = (dy / length) * speed * dt;
     }
     
+    updateAnimation();
     animator->update(dt);
 }
 

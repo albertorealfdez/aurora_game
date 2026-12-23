@@ -15,6 +15,7 @@ class PlayState: public State {
         ~PlayState() override;
         
         void init(Engine2D* engine2D);
+        void initTextures(Engine2D* engine2D);
         virtual Vector2 getCameraTarget() const override;
 
         void handleInput(InputManager& inputManager) override;

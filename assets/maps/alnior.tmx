@@ -12080,8 +12080,8 @@
  </layer>
  <objectgroup id="5" name="spawns">
   <object id="3" name="Smith" type="worker" x="917" y="340" width="37.5" height="38"/>
-  <object id="4" name="Eiran" type="player" x="960" y="538" width="44" height="40"/>
-  <object id="6" name="Soldier1" type="soldier" x="1600" y="572" width="36" height="44"/>
+  <object id="4" name="Eiran" type="player" x="886" y="560" width="44" height="40"/>
+  <object id="6" name="Soldier1" type="soldier" x="1050" y="548" width="36" height="44"/>
  </objectgroup>
  <layer id="4" name="overlay" width="80" height="50">
   <data>

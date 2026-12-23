@@ -36,7 +36,11 @@ namespace Anim {
         DOWN_LEFT  = 7
     };
 
-    inline Animation makeRowAnimation(const SheetConfig& sheet, int row) {
+    inline std::string makeAnimationKey(const std::string& state, Direction direction) {
+        return state + "_" + std::to_string(static_cast<int>(direction));
+    }
+
+    inline Animation makeRowAnimation(const SheetConfig& sheet, Direction row) {
         Animation anim;
         anim.textureName = sheet.texture;
         anim.columns     = sheet.columns;
@@ -44,7 +48,7 @@ namespace Anim {
         anim.frameHeight = sheet.frameHeight;
         anim.duration    = sheet.duration;
 
-        int start = row * sheet.columns;
+        int start = static_cast<int>(row) * sheet.columns;
         for (int i = 0; i < sheet.columns; ++i) {
             anim.frames.push_back(start + i);
         }

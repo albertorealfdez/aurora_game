@@ -14,7 +14,11 @@ void Level1Scene::init(Engine2D* engine2D) {
             Soldier* soldier = new Soldier({spawn.position.x, spawn.position.y});
             soldier->init(engine2D);
             soldiers.push_back(soldier);
-        }
+        } /*else if (spawn.type == "npc") {
+            NPC* npc = new NPC(spawn.position, spawn.name, NPCRole::Worker);
+            npc->init(engine2D);
+            npcs.push_back(npc);
+        }*/
     }
 }
 

@@ -12,77 +12,40 @@ void Soldier::init(Engine2D* engine2D) {
         }
     );
 
+    initSprite(engine2D);
+    registerAnimations("idle", SoldierConfig::IDLE);
+    registerAnimations("walk", SoldierConfig::WALK);
+
+    setState(UnitState::Idle);
+    updateAnimation();
+}
+
+void Soldier::initSprite(Engine2D* engine2D) {
+    Texture* idleTex = engine2D->getTexture("soldier_idle");
+    if (!idleTex) {
+        throw std::runtime_error("ERROR: textura 'soldier_idle' no encontrada en Soldier::init");
+    }
+
     Texture* walkTex = engine2D->getTexture("soldier_walk");
     if (!walkTex) {
         throw std::runtime_error("ERROR: textura 'soldier_walk' no encontrada en Soldier::init");
     }
-    mySprite = new MySprite(walkTex);
+    mySprite = new MySprite(idleTex);
     mySprite->setScale(SoldierConfig::SCALE, SoldierConfig::SCALE);
-
-    animator->addAnimation(SoldierConfig::ANIM_WALK_DOWN,  Anim::makeRowAnimation(SoldierConfig::WALK, static_cast<int>(Anim::Direction::DOWN)));
-    animator->addAnimation(SoldierConfig::ANIM_WALK_RIGHT, Anim::makeRowAnimation(SoldierConfig::WALK, static_cast<int>(Anim::Direction::RIGHT)));
-    animator->addAnimation(SoldierConfig::ANIM_WALK_UP,    Anim::makeRowAnimation(SoldierConfig::WALK, static_cast<int>(Anim::Direction::UP)));
-    animator->addAnimation(SoldierConfig::ANIM_WALK_LEFT,  Anim::makeRowAnimation(SoldierConfig::WALK, static_cast<int>(Anim::Direction::LEFT)));
-
-    animator->play(SoldierConfig::ANIM_WALK_DOWN);
-    setState(UnitState::Idle);
-}
-
-// TODO: change to set real diagonal movement
-void Soldier::handleInput(InputManager& inputManager) {
-    // Pressed key states
-    if (inputManager.isKeyPressed(Key::D)) {
-        setState(UnitState::WalkRight);
-    }
-    if (inputManager.isKeyPressed(Key::A)) {
-        setState(UnitState::WalkLeft);
-    }
-    if (inputManager.isKeyPressed(Key::W)) {
-        setState(UnitState::WalkUp);
-    }
-    if (inputManager.isKeyPressed(Key::S)) {
-        setState(UnitState::WalkDown);
-    }
-
-    // Released key states
-    if (inputManager.isKeyReleased(Key::D) || inputManager.isKeyReleased(Key::A)) {
-        setState(UnitState::Idle);
-    }
-    if (inputManager.isKeyReleased(Key::W) || inputManager.isKeyReleased(Key::S)) {
-        setState(UnitState::Idle);
-    }
 }
 
 void Soldier::update(float dt) {
     dx = 0.f;
     dy = 0.f;
 
-    switch (state) {
-        case UnitState::Idle:
-            animator->pause();
-            break;
-        
-        case UnitState::WalkRight:
-            animator->play(SoldierConfig::ANIM_WALK_RIGHT);
-            dx += 1.f;
-            break;
-
-        case UnitState::WalkLeft:
-            animator->play(SoldierConfig::ANIM_WALK_LEFT);
-            dx -= 1.f;
-            break;
-
-        case UnitState::WalkUp:
-            animator->play(SoldierConfig::ANIM_WALK_UP);
-            dy -= 1.f;
-            break;
-
-        case UnitState::WalkDown:
-            animator->play(SoldierConfig::ANIM_WALK_DOWN);
-            dy += 1.f;
-            break;
-        default:
-            break;
+    if (state == UnitState::Walk) {
+        switch (direction) {
+            case Anim::Direction::RIGHT: dx += 1.f; break;
+            case Anim::Direction::LEFT:  dx -= 1.f; break;
+            case Anim::Direction::UP:    dy -= 1.f; break;
+            case Anim::Direction::DOWN:  dy += 1.f; break;
+            default: break;
+        }
     }
 
     float length = sqrt(dx*dx + dy*dy);
@@ -92,6 +55,7 @@ void Soldier::update(float dt) {
         dy = (dy / length) * speed * dt;
     }
     
+    updateAnimation();
     animator->update(dt);
 }
 

@@ -12,6 +12,7 @@ class Level1Scene: public Scene{
         Player* player;
         TileMap tilemap;
         std::vector<Soldier*> soldiers;
+        //std::vector<NPC*> npcs;
         
     public:
         Level1Scene();
