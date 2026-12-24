@@ -56,3 +56,7 @@ void Engine2D::drawText(MyText myText) {
 void Engine2D::drawSprite(const MySprite& mySprite) {
     graphics->drawSprite(mySprite);
 }
+
+void Engine2D::drawDebugRect(const Rect& rect) {
+    graphics->drawDebugRect(rect);
+}

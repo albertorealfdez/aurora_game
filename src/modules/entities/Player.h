@@ -6,7 +6,7 @@
 
 namespace PlayerConfig {
     constexpr float TARGET_HEIGHT = 190.f;
-    constexpr Collider COLLIDER = { 55.f, 145.f, 60.f, 30.f };
+    constexpr Collider COLLIDER = { -30.f, -50.f, 60.f, 20.f };
 }
 
 class Player: public Unit {

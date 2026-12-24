@@ -20,6 +20,7 @@ class GraphicEngine {
         virtual void setCamera(Camera& camera) = 0;
         virtual void drawText(const MyText& myText) = 0;
         virtual void drawSprite(const MySprite& mySprite) = 0;
+        virtual void drawDebugRect(const Rect& rect) = 0;
 };
 
 #endif /* GRAPHICENGINE_H */

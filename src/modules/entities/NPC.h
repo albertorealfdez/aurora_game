@@ -6,9 +6,7 @@
 #include "AssetConfig.h"
 
 enum class NPCRole {
-    Blacksmith,
-    Worker,
-    Villager
+    Blacksmith
 };
 
 namespace NPCConfig {
@@ -17,6 +15,8 @@ namespace NPCConfig {
         switch (role) {
             case NPCRole::Blacksmith:
                 return Asset::NPC::BLACKSMITH_WORK.config;
+            default:
+                return Asset::NPC::BLACKSMITH_WORK.config; // TODO: change for default
         }
     }
 

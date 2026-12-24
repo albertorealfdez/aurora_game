@@ -23,6 +23,7 @@ class SFMLGraphicEngine: public GraphicEngine {
 
         void drawText(const MyText& myText) override;
         void drawSprite(const MySprite& mySprite) override;
+        void drawDebugRect(const Rect& rect) override;
 };
 
 #endif /* SFMLGRAPHICENGINE_H */

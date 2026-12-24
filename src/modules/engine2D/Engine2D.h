@@ -34,6 +34,8 @@ class Engine2D {
         void endFrame();
         void drawText(MyText myText);
         void drawSprite(const MySprite& mySprite);
+
+        void drawDebugRect(const Rect& rect);
 };
 
 #endif /* ENGINE2D_H */

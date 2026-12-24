@@ -68,6 +68,8 @@ void Level1Scene::update(float dt) {
 void Level1Scene::render(Engine2D* engine2D, float alpha) {
     tilemap.render(engine2D, {0, 1, 2});
     player->render(engine2D, alpha);
+    engine2D->drawDebugRect(player->getHitbox()); // Debug hitbox
+
     for (Soldier* soldier: soldiers) {
         soldier->render(engine2D, alpha);
     }

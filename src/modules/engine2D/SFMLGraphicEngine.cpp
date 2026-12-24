@@ -83,7 +83,6 @@ bool SFMLGraphicEngine::pollEvent(Event& event) {
 
 
 void SFMLGraphicEngine::clear() {
-    
     while (const std::optional event = window->pollEvent()) {
         if (event->is<sf::Event::Closed>()) {
             window->close();
@@ -116,4 +115,19 @@ void SFMLGraphicEngine::drawText(const MyText& myText) {
 
 void SFMLGraphicEngine::drawSprite(const MySprite& mySprite) {
     window->draw(mySprite.getSFMLSprite());
+}
+
+void SFMLGraphicEngine::drawDebugRect(const Rect& rect) {
+    sf::RectangleShape shape;
+    unsigned char r = 0;
+    unsigned char g = 255;
+    unsigned char b = 0;
+
+    shape.setPosition({rect.x, rect.y});
+    shape.setSize({rect.width, rect.height});
+    shape.setFillColor(sf::Color(r, g, b, 60));
+    shape.setOutlineColor(sf::Color(r, g, b, 255));
+    shape.setOutlineThickness(1.5f);
+
+    window->draw(shape);
 }
