@@ -4,13 +4,7 @@
 #include "Unit.h"
 
 namespace PlayerConfig {
-    // Spritesheet configs
-    constexpr Anim::SheetConfig IDLE   = { "player_idle",   12, 232, 246, 0.08f };
-    constexpr Anim::SheetConfig WALK   = { "player_walk",   12, 232, 246, 0.08f };
-    
-    // Common scale
     constexpr float TARGET_HEIGHT = 190.f;
-    constexpr float SCALE = TARGET_HEIGHT / WALK.frameHeight;
 }
 
 class Player: public Unit {

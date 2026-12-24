@@ -3,6 +3,7 @@
 
 #include <string>
 #include "Unit.h"
+#include "AssetConfig.h"
 
 enum class NPCRole {
     Blacksmith,
@@ -15,12 +16,7 @@ namespace NPCConfig {
     inline Anim::SheetConfig getWorkSheet(NPCRole role) {
         switch (role) {
             case NPCRole::Blacksmith:
-                return { "blacksmith_work", 12, 210, 237, 0.08f };
-            case NPCRole::Worker:
-                return { "worker_work", 12, 210, 237, 0.08f };
-            case NPCRole::Villager:
-            default:
-                return { "villager_idle", 12, 210, 237, 0.12f };
+                return Asset::NPC::BLACKSMITH_WORK.config;
         }
     }
 

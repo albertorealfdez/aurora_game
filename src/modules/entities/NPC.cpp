@@ -15,7 +15,7 @@ void NPC::init(Engine2D* engine2D) {
     initSprite(engine2D);
 
     Anim::SheetConfig workSheet = NPCConfig::getWorkSheet(role);
-    registerAnimations("work", workSheet);
+    registerAnimations(UnitState::Work, workSheet);
 
     setDirection(Anim::Direction::DOWN);
     setState(UnitState::Work);

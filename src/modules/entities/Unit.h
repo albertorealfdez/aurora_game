@@ -33,7 +33,7 @@ class Unit : public Entity {
 
         Vector2 getNextPosition() const;
         void applyMovement();
-        void registerAnimations(const std::string& state, const Anim::SheetConfig& sheet);
+        void registerAnimations(UnitState state, const Anim::SheetConfig& sheet);
         void updateAnimation();
 
         void init(Engine2D* engine2D) override = 0;

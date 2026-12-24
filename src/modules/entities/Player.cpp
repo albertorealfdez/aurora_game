@@ -1,5 +1,6 @@
 #include <cmath>
 #include "Player.h"
+#include "AssetConfig.h"
 
 Player::Player(Vector2 initialPosition) : Unit(initialPosition) {
     speed = 180.f;
@@ -13,26 +14,31 @@ void Player::init(Engine2D* engine2D) {
     );
 
     initSprite(engine2D);
-    registerAnimations("idle", PlayerConfig::IDLE);
-    registerAnimations("walk", PlayerConfig::WALK);
+    registerAnimations(UnitState::Idle, Asset::Player::IDLE.config);
+    registerAnimations(UnitState::Walk, Asset::Player::WALK.config);
 
     setState(UnitState::Idle);
     updateAnimation();
 }
 
 void Player::initSprite(Engine2D* engine2D) {
-    Texture* idleTex = engine2D->getTexture("player_idle");
+    Texture* idleTex = engine2D->getTexture(Asset::Player::IDLE.config.texture);
     if (!idleTex) {
-        throw std::runtime_error("ERROR: textura 'player_idle' no encontrada en Player::init");
+        throw std::runtime_error(
+            std::string("ERROR: textura '") + Asset::Player::IDLE.config.texture + "' no encontrada en Player::init"
+        );
     }
 
-    Texture* walkTex = engine2D->getTexture("player_walk");
+    Texture* walkTex = engine2D->getTexture(Asset::Player::WALK.config.texture);
     if (!walkTex) {
-        throw std::runtime_error("ERROR: textura 'player_walk' no encontrada en Player::init");
+        throw std::runtime_error(
+            std::string("ERROR: textura '") + Asset::Player::WALK.config.texture + "' no encontrada en Player::init"
+        );
     }
 
     mySprite = new MySprite(idleTex);
-    mySprite->setScale(PlayerConfig::SCALE, PlayerConfig::SCALE);
+    float scale = PlayerConfig::TARGET_HEIGHT / Asset::Player::WALK.config.frameHeight;
+    mySprite->setScale(scale, scale);
 }
 
 // TODO: change to set real diagonal movement

@@ -1,5 +1,6 @@
 #include <cmath>
 #include "Soldier.h"
+#include "AssetConfig.h"
 
 Soldier::Soldier(Vector2 initialPosition) : Unit(initialPosition) {
     speed = 180.f;
@@ -13,25 +14,31 @@ void Soldier::init(Engine2D* engine2D) {
     );
 
     initSprite(engine2D);
-    registerAnimations("idle", SoldierConfig::IDLE);
-    registerAnimations("walk", SoldierConfig::WALK);
+    registerAnimations(UnitState::Idle, Asset::Soldier::IDLE.config);
+    registerAnimations(UnitState::Walk, Asset::Soldier::WALK.config);
 
     setState(UnitState::Idle);
     updateAnimation();
 }
 
 void Soldier::initSprite(Engine2D* engine2D) {
-    Texture* idleTex = engine2D->getTexture("soldier_idle");
+    Texture* idleTex = engine2D->getTexture(Asset::Soldier::IDLE.config.texture);
     if (!idleTex) {
-        throw std::runtime_error("ERROR: textura 'soldier_idle' no encontrada en Soldier::init");
+        throw std::runtime_error(
+            std::string("ERROR: textura '") + Asset::Soldier::IDLE.config.texture + "' no encontrada en Player::init"
+        );
     }
 
-    Texture* walkTex = engine2D->getTexture("soldier_walk");
+    Texture* walkTex = engine2D->getTexture(Asset::Soldier::WALK.config.texture);
     if (!walkTex) {
-        throw std::runtime_error("ERROR: textura 'soldier_walk' no encontrada en Soldier::init");
+        throw std::runtime_error(
+            std::string("ERROR: textura '") + Asset::Soldier::WALK.config.texture + "' no encontrada en Player::init"
+        );
     }
+
     mySprite = new MySprite(idleTex);
-    mySprite->setScale(SoldierConfig::SCALE, SoldierConfig::SCALE);
+    float scale = SoldierConfig::TARGET_HEIGHT / Asset::Soldier::WALK.config.frameHeight;
+    mySprite->setScale(scale, scale);
 }
 
 void Soldier::update(float dt) {

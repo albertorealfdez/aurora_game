@@ -1,3 +1,4 @@
+#include "AssetConfig.h"
 #include "PlayState.h"
 #include "Game.h"
 #include "Level1Scene.h"
@@ -24,11 +25,11 @@ void PlayState::init(Engine2D* engine2D) {
 }
 
 void PlayState::initTextures(Engine2D* engine2D) {
-    engine2D->loadTexture("player_idle", "assets/sprites/player_idle.png");
-    engine2D->loadTexture("player_walk", "assets/sprites/player_walk.png");
-    engine2D->loadTexture("soldier_idle", "assets/sprites/soldier_idle.png");
-    engine2D->loadTexture("soldier_walk", "assets/sprites/soldier_walk.png");
-    engine2D->loadTexture("blacksmith_work", "assets/sprites/blacksmith_work.png");
+    engine2D->loadTexture(Asset::Player::IDLE.config.texture, Asset::Player::IDLE.path);
+    engine2D->loadTexture(Asset::Player::WALK.config.texture, Asset::Player::WALK.path);
+    engine2D->loadTexture(Asset::Soldier::IDLE.config.texture, Asset::Soldier::IDLE.path);
+    engine2D->loadTexture(Asset::Soldier::WALK.config.texture, Asset::Soldier::WALK.path);
+    engine2D->loadTexture(Asset::NPC::BLACKSMITH_WORK.config.texture, Asset::NPC::BLACKSMITH_WORK.path);
 }
 
 Vector2 PlayState::getCameraTarget() const {

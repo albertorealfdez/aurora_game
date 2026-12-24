@@ -1,5 +1,16 @@
 #include "Unit.h"
 
+static std::string stateToString(UnitState state) {
+    switch (state) {
+        case UnitState::Idle:   return "idle";
+        case UnitState::Walk:   return "walk";
+        case UnitState::Attack: return "attack";
+        case UnitState::Work:   return "work";
+        case UnitState::Die:    return "die";
+    }
+    return "idle";
+}
+
 Unit::Unit(Vector2 initialPosition) {
     position.current = initialPosition;
     position.last = position.current;
@@ -45,44 +56,27 @@ void Unit::applyMovement() {
     position.current.y += dy;
 }
 
-void Unit::registerAnimations(const std::string& state, const Anim::SheetConfig& sheet) {
+void Unit::registerAnimations(UnitState state, const Anim::SheetConfig& sheet) {
+    std::string stateName = stateToString(state);
+
     animator->addAnimation(
-        Anim::makeAnimationKey(state, Anim::Direction::DOWN),
+        Anim::makeAnimationKey(stateName, Anim::Direction::DOWN),
         Anim::makeRowAnimation(sheet, Anim::Direction::DOWN)
     );
     animator->addAnimation(
-        Anim::makeAnimationKey(state, Anim::Direction::RIGHT),
+        Anim::makeAnimationKey(stateName, Anim::Direction::RIGHT),
         Anim::makeRowAnimation(sheet, Anim::Direction::RIGHT)
     );
     animator->addAnimation(
-        Anim::makeAnimationKey(state, Anim::Direction::UP),
+        Anim::makeAnimationKey(stateName, Anim::Direction::UP),
         Anim::makeRowAnimation(sheet, Anim::Direction::UP)
     );
     animator->addAnimation(
-        Anim::makeAnimationKey(state, Anim::Direction::LEFT),
+        Anim::makeAnimationKey(stateName, Anim::Direction::LEFT),
         Anim::makeRowAnimation(sheet, Anim::Direction::LEFT)
     );
 }
 
 void Unit::updateAnimation() {
-    std::string stateName = "idle";
-
-    switch (state) {
-        case UnitState::Idle:
-            stateName = "idle";
-            break;
-        case UnitState::Walk:
-            stateName = "walk";
-            break;
-        case UnitState::Attack:
-            stateName = "attack";
-            break;
-        case UnitState::Work:
-            stateName = "work";
-            break;
-        case UnitState::Die:
-            stateName = "die";
-            break;
-    }
-    animator->play(Anim::makeAnimationKey(stateName, direction));
+    animator->play(Anim::makeAnimationKey(stateToString(state), direction));
 }
