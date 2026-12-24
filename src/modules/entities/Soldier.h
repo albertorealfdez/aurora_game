@@ -5,6 +5,7 @@
 
 namespace SoldierConfig {
     constexpr float TARGET_HEIGHT = 170.f;
+    constexpr Collider COLLIDER = { -30.f, -30.f, 60.f, 20.f };
 }
 
 class Soldier : public Unit {

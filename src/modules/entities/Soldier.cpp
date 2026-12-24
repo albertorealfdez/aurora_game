@@ -4,6 +4,7 @@
 
 Soldier::Soldier(Vector2 initialPosition) : Unit(initialPosition) {
     speed = 180.f;
+    collider = SoldierConfig::COLLIDER;
 }
 
 void Soldier::init(Engine2D* engine2D) {

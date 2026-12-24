@@ -3,6 +3,7 @@
 
 NPC::NPC(Vector2 initialPosition, const std::string& name, NPCRole role): Unit(initialPosition), name(name), role(role) {
     speed = 100.f;
+    collider = NPCConfig::COLLIDER;
 }
 
 void NPC::init(Engine2D* engine2D) {

@@ -22,6 +22,7 @@ namespace NPCConfig {
 
     // Common scale
     constexpr float TARGET_HEIGHT = 160.f;
+    constexpr Collider COLLIDER = { -40.f, -30.f, 60.f, 20.f };
 }
 
 class NPC : public Unit {

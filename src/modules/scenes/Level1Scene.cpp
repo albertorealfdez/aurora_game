@@ -72,10 +72,12 @@ void Level1Scene::render(Engine2D* engine2D, float alpha) {
 
     for (Soldier* soldier: soldiers) {
         soldier->render(engine2D, alpha);
+        engine2D->drawDebugRect(soldier->getHitbox());
     }
 
     for (NPC* npc: npcs) {
         npc->render(engine2D, alpha);
+        engine2D->drawDebugRect(npc->getHitbox());
     }
     tilemap.render(engine2D, {3});
 }
