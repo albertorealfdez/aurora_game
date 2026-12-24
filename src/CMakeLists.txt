@@ -6,9 +6,13 @@ add_subdirectory(modules)
 add_library(includesLib STATIC)
 add_subdirectory(include)
 
+add_library(configLib INTERFACE)
+add_subdirectory(config)
+
 target_link_libraries(modulesLib
     PUBLIC
         includesLib
+        configLib
 )
 
 target_link_libraries(${PROJECT_NAME}
