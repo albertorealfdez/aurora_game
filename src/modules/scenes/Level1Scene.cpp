@@ -45,14 +45,35 @@ Vector2 Level1Scene::getPlayerSpawn() const {
     return playerSpawn;
 }
 
+bool Level1Scene::isBlocked(const Unit* unit, const Rect& nextHitbox) const {
+    for (const NPC* npc : npcs) {
+        if (npc != unit && nextHitbox.intersects(npc->getHitbox())) {
+            return true;
+        }
+    }
+
+    for (const Soldier* soldier : soldiers) {
+        if (soldier != unit && nextHitbox.intersects(soldier->getHitbox())) {
+            return true;
+        }
+    }
+
+    if (player != unit && nextHitbox.intersects(player->getHitbox())) {
+        return true;
+    }
+
+    return false;
+}
+
 void Level1Scene::handleInput(InputManager& inputManager) {
     player->handleInput(inputManager);
 }
 
 void Level1Scene::update(float dt) {
     player->update(dt);
+    Rect nextPlayerBox = player->getNextHitbox();
 
-    if (!tilemap.isCollision(player->getNextPosition())) {
+    if (!tilemap.isCollision(player->getNextPosition()) && !isBlocked(player, nextPlayerBox)) {
         player->applyMovement();
     }
 

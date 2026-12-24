@@ -22,6 +22,7 @@ class Level1Scene: public Scene{
         Vector2 getCameraTarget() const override;
         void setPlayer(Player* player) override;
         Vector2 getPlayerSpawn() const override;
+        bool isBlocked(const Unit* unit, const Rect& nextBox) const override;
         
         void handleInput(InputManager& inputManager) override;
         void update(float dt) override;
