@@ -80,3 +80,22 @@ void Unit::registerAnimations(UnitState state, const Anim::SheetConfig& sheet) {
 void Unit::updateAnimation() {
     animator->play(Anim::makeAnimationKey(stateToString(state), direction));
 }
+
+Rect Unit::getHitbox() const {
+    return Rect(
+        position.current.x + collider.offsetX,
+        position.current.y + collider.offsetY,
+        collider.width,
+        collider.height
+    );
+}
+
+Rect Unit::getNextHitbox() const {
+    Vector2 nextPosition = getNextPosition();
+    return Rect(
+        nextPosition.x + collider.offsetX,
+        nextPosition.y + collider.offsetY,
+        collider.width,
+        collider.height
+    );
+}

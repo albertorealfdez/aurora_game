@@ -4,6 +4,7 @@
 
 Player::Player(Vector2 initialPosition) : Unit(initialPosition) {
     speed = 180.f;
+    collider = PlayerConfig::COLLIDER;
 }
 
 void Player::init(Engine2D* engine2D) {

@@ -23,11 +23,11 @@ namespace Asset {
     namespace Soldier {
         constexpr SheetAsset IDLE = {
             "assets/sprites/soldier_idle.png",
-            { "soldier_idle",   12, 261, 206, 0.08f }
+            { "soldier_idle", 12, 261, 206, 0.08f }
         };
         constexpr SheetAsset WALK = {
             "assets/sprites/soldier_walk.png",
-            { "soldier_walk",   12, 261, 206, 0.08f }
+            { "soldier_walk", 12, 261, 206, 0.08f }
         };
     }
 

@@ -2,17 +2,19 @@
 #define RECT_H
 
 struct Rect {
-    float left;
-    float top;
-    float width;
-    float height;
+    float x = 0.f;
+    float y = 0.f;
+    float width = 0.f;
+    float height = 0.f;
 
     Rect() =  default;
-    Rect(float l, float t, float w, float h) {
-        left = l;
-        top = t;
-        width = w;
-        height = h;
+    Rect(float l, float t, float w, float h): x(l), y(t), width(w), height(h) {}
+
+    bool intersects(const Rect& other) const {
+        return x < other.x + other.width &&
+               x + width > other.x &&
+               y < other.y + other.height &&
+               y + height > other.y;
     }
 };
 

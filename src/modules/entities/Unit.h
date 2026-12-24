@@ -2,6 +2,8 @@
 #define UNIT_H
 
 #include "Entity.h"
+#include "Collider.h"
+#include "Rect.h"
 
 enum class UnitState {
     Idle,
@@ -15,6 +17,7 @@ class Unit : public Entity {
     protected:
         UnitState state = UnitState::Idle;
         Anim::Direction direction = Anim::Direction::DOWN;
+        Collider collider;
         float dx = 0.f;
         float dy = 0.f;
         float speed = 180.f;
@@ -35,6 +38,9 @@ class Unit : public Entity {
         void applyMovement();
         void registerAnimations(UnitState state, const Anim::SheetConfig& sheet);
         void updateAnimation();
+
+        Rect getHitbox() const;
+        Rect getNextHitbox() const;
 
         void init(Engine2D* engine2D) override = 0;
         void initSprite(Engine2D* engine2D) override = 0;
